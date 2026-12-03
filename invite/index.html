@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Te han invitado a Sanloo</title>
+<meta name="description" content="Te regalan un huevo en Sanloo que nace 3h antes. Abre la app o descárgala.">
+<meta property="og:title" content="Te regalo un huevo en Sanloo 🥚">
+<meta property="og:description" content="Regístrate con mi código y tu primer huevo nacerá 3h antes.">
+<link rel="stylesheet" href="/assets/styles.css">
+<style>
+  .invite { max-width: 480px; margin: 48px auto; text-align: center; }
+  .invite .code { font-size: 2rem; font-weight: 800; letter-spacing: .12em; padding: 14px 18px;
+    border-radius: 14px; background: rgba(0,0,0,.05); margin: 20px 0 8px; user-select: all; }
+  .invite .btn { display: block; padding: 14px 18px; border-radius: 999px; margin: 12px 0;
+    font-weight: 700; text-decoration: none; border: 2px solid currentColor; }
+  .invite .btn.primary { background: #1f1a17; color: #fff; border-color: #1f1a17; }
+  .invite .hint { font-size: .9rem; opacity: .75; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/index.html">Sanl<span>oo</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="invite">
+    <h1>Te regalan un huevo 🥚</h1>
+    <p class="lede">Regístrate en Sanloo con este código y tu primer huevo nacerá 3h antes.</p>
+
+    <div class="code" id="code">—</div>
+    <p class="hint" id="copy-hint">Toca el código para copiarlo.</p>
+
+    <a class="btn primary" id="open-app" href="#">Abrir en Sanloo</a>
+    <a class="btn" id="play" hidden href="https://play.google.com/store/apps/details?id=com.sanloo.sanlo_app">Descargar en Google Play</a>
+    <a class="btn" id="appstore" hidden href="#">Descargar en el App Store</a>
+
+    <p class="hint">
+      Si ya tienes la app, el botón la abre con el código puesto. Si no, descárgala
+      y escribe el código al registrarte.
+    </p>
+  </div>
+</main>
+
+<script>
+(function () {
+  // URL del App Store: rellenar cuando la app esté publicada
+  // (p. ej. https://apps.apple.com/app/id1234567890). Vacía = botón oculto.
+  var APP_STORE_URL = '';
+  var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.sanloo.sanlo_app';
+
+  var parts = location.pathname.split('/').filter(Boolean);
+  var raw = parts[0] === 'invite' && parts[1] ? decodeURIComponent(parts[1]) : '';
+  var code = /^[A-Za-z0-9]{1,32}$/.test(raw) ? raw.toUpperCase() : '';
+
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  var codeEl = document.getElementById('code');
+  var openEl = document.getElementById('open-app');
+  var hintEl = document.getElementById('copy-hint');
+
+  if (!code) {
+    codeEl.hidden = true;
+    hintEl.hidden = true;
+  } else {
+    codeEl.textContent = code;
+    codeEl.addEventListener('click', function () {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code).then(function () {
+          hintEl.textContent = 'Código copiado.';
+        });
+      }
+    });
+  }
+
+  var path = 'sanloo.app/invite/' + encodeURIComponent(code);
+  if (isAndroid) {
+    // Intent URL: abre la app si está instalada; si no, Chrome va a Play.
+    openEl.href = 'intent://' + path + '#Intent;scheme=sanloo;package=com.sanloo.sanlo_app;' +
+      'S.browser_fallback_url=' + encodeURIComponent(PLAY_URL) + ';end';
+  } else {
+    openEl.href = 'sanloo://' + path;
+  }
+
+  if (!isIOS) document.getElementById('play').hidden = false;
+  if (!isAndroid && APP_STORE_URL) {
+    var a = document.getElementById('appstore');
+    a.href = APP_STORE_URL;
+    a.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

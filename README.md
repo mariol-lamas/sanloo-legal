@@ -105,3 +105,24 @@ cambias cualquiera de estas cosas, hay que tocar la política:
 Cada cambio sustancial debe subir la versión y la fecha de la cabecera del
 documento. El historial de git es el registro de cambios al que apuntan los
 propios documentos.
+
+## Enlaces de invitación (deep linking)
+
+Este sitio también sirve lo que necesitan los enlaces
+`https://sanloo.app/invite/<código>` para abrir la app:
+
+| Archivo | Para qué |
+|---|---|
+| `.well-known/apple-app-site-association` | Universal Links de iOS (Team ID `367MXW8PFR`, bundle `com.sanloo.sanloApp`). |
+| `.well-known/assetlinks.json` | App Links de Android (`com.sanloo.sanlo_app`). Hay que poner las huellas SHA-256 reales: Play Console → *Integridad de la app* → *Firma de apps* (la de la clave de firma de apps y la de la clave de subida). |
+| `invite/index.html` | Página de respaldo si el enlace se abre en el navegador (app no instalada o navegador interno de otra app): muestra el código y un botón que abre la app por el esquema `sanloo://`. |
+| `staticwebapp.config.json` | Sirve el archivo de Apple como JSON y manda cualquier `/invite/*` a esa página. |
+
+Comprobar tras desplegar:
+
+```
+curl -i https://sanloo.app/.well-known/apple-app-site-association
+curl -i https://sanloo.app/.well-known/assetlinks.json
+```
+
+Ambos deben dar `200` con `content-type: application/json` y sin redirecciones.
