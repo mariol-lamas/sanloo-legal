@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sanloo.sanlo_app",
+      "sha256_cert_fingerprints": [
+        "REEMPLAZAR_CON_SHA256_DE_LA_CLAVE_DE_FIRMA_DE_APPS_DE_GOOGLE_PLAY",
+        "REEMPLAZAR_CON_SHA256_DE_LA_CLAVE_DE_SUBIDA"
+      ]
+    }
+  }
+]

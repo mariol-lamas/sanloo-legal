@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["367MXW8PFR.com.sanloo.sanloApp"],
+        "components": [
+          { "/": "/invite/*", "comment": "Enlaces de invitación con código de amigo" }
+        ]
+      }
+    ]
+  }
+}

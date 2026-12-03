@@ -1,0 +1,19 @@
+{
+  "routes": [
+    {
+      "route": "/.well-known/apple-app-site-association",
+      "headers": { "content-type": "application/json" }
+    },
+    {
+      "route": "/.well-known/assetlinks.json",
+      "headers": { "content-type": "application/json" }
+    },
+    {
+      "route": "/invite/*",
+      "rewrite": "/invite/index.html"
+    }
+  ],
+  "mimeTypes": {
+    ".json": "application/json"
+  }
+}
