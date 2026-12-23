@@ -54,7 +54,8 @@
 
   var parts = location.pathname.split('/').filter(Boolean);
   var raw = parts[0] === 'invite' && parts[1] ? decodeURIComponent(parts[1]) : '';
-  var code = /^[A-Za-z0-9]{1,32}$/.test(raw) ? raw.toUpperCase() : '';
+  // Con "-" y "_": hay códigos ya repartidos que los llevan.
+  var code = /^[A-Za-z0-9_-]{1,32}$/.test(raw) ? raw.toUpperCase() : '';
 
   var ua = navigator.userAgent || '';
   var isAndroid = /Android/i.test(ua);
